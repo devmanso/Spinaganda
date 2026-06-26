@@ -1,0 +1,167 @@
+[gd_scene load_steps=15 format=3 uid="uid://cd3o11ul71stl"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_cy5fa"]
+[ext_resource type="Texture2D" uid="uid://ukadrmyn8nix" path="res://art/desk.png" id="1_xosw6"]
+[ext_resource type="Script" path="res://scripts/credibility_meter.gd" id="2_l6io5"]
+[ext_resource type="PackedScene" uid="uid://b3jlr67rbijoi" path="res://scenes/game_state.tscn" id="2_vr47v"]
+[ext_resource type="Script" path="res://scripts/approval_rating.gd" id="3_vcpbx"]
+[ext_resource type="Script" path="res://scripts/new_dossier.gd" id="4_2loba"]
+[ext_resource type="PackedScene" uid="uid://b38dhno3pvqrv" path="res://scenes/dossier.tscn" id="5_ws0w5"]
+[ext_resource type="Script" path="res://scripts/publish.gd" id="6_nhuhr"]
+[ext_resource type="Texture2D" uid="uid://cbirt2g5kru03" path="res://art/coffee_mug.png" id="6_t3gwe"]
+[ext_resource type="Script" path="res://scripts/choices.gd" id="7_kgou8"]
+[ext_resource type="PackedScene" uid="uid://b3nhe81057av1" path="res://scenes/picker.tscn" id="7_qyj3g"]
+[ext_resource type="Script" path="res://scripts/info.gd" id="10_t60b3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fabce"]
+bg_color = Color(0, 0.72449, 0.230796, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h3r6i"]
+bg_color = Color(1, 0.74902, 0, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_cy5fa")
+game_state_scene = ExtResource("2_vr47v")
+
+[node name="Desk" type="Sprite2D" parent="."]
+position = Vector2(575.75, 320)
+scale = Vector2(1.33237, 1.33878)
+texture = ExtResource("1_xosw6")
+
+[node name="CredibilityMeter" type="Node2D" parent="."]
+position = Vector2(40, 552)
+script = ExtResource("2_l6io5")
+
+[node name="CredBar" type="ProgressBar" parent="CredibilityMeter"]
+offset_right = 224.0
+offset_bottom = 27.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_fabce")
+value = 50.0
+
+[node name="CredText" type="Label" parent="CredibilityMeter"]
+offset_left = 8.0
+offset_top = -24.0
+offset_right = 48.0
+offset_bottom = -1.0
+text = "Your credibility"
+
+[node name="ApprovalRating" type="Node2D" parent="."]
+position = Vector2(40, 472)
+script = ExtResource("3_vcpbx")
+
+[node name="ApprovalBar" type="ProgressBar" parent="ApprovalRating"]
+offset_right = 224.0
+offset_bottom = 27.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_h3r6i")
+value = 50.0
+
+[node name="ApprovalText" type="Label" parent="ApprovalRating"]
+offset_left = 8.0
+offset_top = -32.0
+offset_right = 208.0
+offset_bottom = -9.0
+text = "Mayor's approval rating"
+
+[node name="NewDossier" type="Node2D" parent="."]
+position = Vector2(80, 32)
+script = ExtResource("4_2loba")
+dossier_scene = ExtResource("5_ws0w5")
+
+[node name="NewDossierButton" type="Button" parent="NewDossier" groups=["juicy_button"]]
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 48.0
+text = "New Dossier"
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(576, 320)
+
+[node name="Publish" type="Node2D" parent="." node_paths=PackedStringArray("dossier_spawner", "approval_node", "credibility_node")]
+position = Vector2(88, 128)
+script = ExtResource("6_nhuhr")
+dossier_spawner = NodePath("../NewDossier")
+approval_node = NodePath("../ApprovalRating")
+credibility_node = NodePath("../CredibilityMeter")
+
+[node name="PublishButton" type="Button" parent="Publish" groups=["juicy_button"]]
+offset_left = -72.0
+offset_right = 64.0
+offset_bottom = 48.0
+text = "Publish headline"
+
+[node name="CoffeeMug" type="Sprite2D" parent="."]
+position = Vector2(1232, 96)
+rotation = 3.66519
+texture = ExtResource("6_t3gwe")
+
+[node name="Choices" type="Node2D" parent="."]
+position = Vector2(1024, 512)
+script = ExtResource("7_kgou8")
+
+[node name="Attack" type="Button" parent="Choices" groups=["juicy_button"]]
+offset_left = -160.0
+offset_top = -96.0
+offset_right = -56.0
+offset_bottom = -56.0
+text = "Attack"
+
+[node name="Reframe" type="Button" parent="Choices" groups=["juicy_button"]]
+offset_left = 8.0
+offset_top = -96.0
+offset_right = 112.0
+offset_bottom = -56.0
+text = "Reframe"
+
+[node name="Deflect" type="Button" parent="Choices" groups=["juicy_button"]]
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 120.0
+offset_bottom = 80.0
+text = "Deflect"
+
+[node name="Minimize" type="Button" parent="Choices" groups=["juicy_button"]]
+offset_left = -160.0
+offset_top = 40.0
+offset_right = -56.0
+offset_bottom = 80.0
+text = "Minimize"
+
+[node name="Reset" type="Button" parent="Choices" groups=["juicy_button"]]
+offset_left = -72.0
+offset_top = -192.0
+offset_right = 32.0
+offset_bottom = -152.0
+text = "Reset
+"
+
+[node name="Picker" parent="." instance=ExtResource("7_qyj3g")]
+visible = false
+position = Vector2(1000, 504)
+
+[node name="Info" type="Node2D" parent="."]
+position = Vector2(364, 16)
+script = ExtResource("10_t60b3")
+
+[node name="CycleCount" type="Label" parent="Info"]
+offset_right = 424.0
+offset_bottom = 32.0
+text = "Current Cycle: "
+horizontal_alignment = 1
+
+[node name="Ticker" type="Label" parent="Info"]
+offset_left = -356.0
+offset_top = 592.0
+offset_right = 780.0
+offset_bottom = 624.0
+text = "Ticker"
+horizontal_alignment = 1
+
+[node name="Requirements" type="Label" parent="Info"]
+offset_left = 524.0
+offset_top = 32.0
+offset_right = 771.0
+offset_bottom = 256.0
+text = "Requirements for News Cycle X:
+Get Y% Approval Rating
+Maintain a Z% Credibility Rating
+"

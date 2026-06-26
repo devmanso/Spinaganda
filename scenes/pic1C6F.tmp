@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3nhe81057av1"]
+
+[ext_resource type="Texture2D" uid="uid://bs6jrpi0nhrxq" path="res://art/red_arrow.png" id="1_t75i5"]
+[ext_resource type="Script" path="res://scripts/picker.gd" id="1_yygik"]
+
+[node name="Picker" type="Node2D"]
+script = ExtResource("1_yygik")
+
+[node name="RedArrow" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_t75i5")

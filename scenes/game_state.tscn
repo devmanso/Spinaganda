@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3jlr67rbijoi"]
+
+[ext_resource type="Script" path="res://scripts/game_state.gd" id="1_l3v1o"]
+[ext_resource type="Texture2D" uid="uid://bjxv621831a4o" path="res://art/Solid_white.png" id="2_ukrpo"]
+
+[node name="GameState" type="Node2D"]
+script = ExtResource("1_l3v1o")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(-1.52588e-05, -4.00001)
+scale = Vector2(3.68, 3.24)
+texture = ExtResource("2_ukrpo")
+
+[node name="WinOrLoseText" type="Label" parent="."]
+modulate = Color(0, 0, 0, 1)
+offset_left = -296.0
+offset_top = -232.0
+offset_right = 296.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 65
+text = "Game Over!"
+horizontal_alignment = 1
+
+[node name="ContinueOrRestart" type="Button" parent="." groups=["juicy_button"]]
+offset_left = -80.0
+offset_top = 56.0
+offset_right = 88.0
+offset_bottom = 112.0
+text = "Continue"
+
+[node name="Reason" type="Label" parent="."]
+modulate = Color(0, 0, 0, 1)
+offset_left = -176.0
+offset_top = -112.0
+offset_right = 176.0
+offset_bottom = -48.0
+text = "You failed to meet the requirements before the end of the news cycle!"
+horizontal_alignment = 1
+autowrap_mode = 2
