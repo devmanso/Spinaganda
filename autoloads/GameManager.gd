@@ -33,10 +33,10 @@ const WRONG_CHOICE_CRED_PENALTY:    float = -10.0
 # Cycle requirements: [min_approval, min_credibility] 
 # Met at end of each cycle's last story before moving on; fail = game over
 var cycle_requirements: Array = [
-	{ "approval": 40.0, "credibility": 60.0 },   # Cycle 1 — Tutorial, lenient
-	{ "approval": 45.0, "credibility": 50.0 },   # Cycle 2 — Financial
-	{ "approval": 50.0, "credibility": 45.0 },   # Cycle 3 — Debate
-	{ "approval": 55.0, "credibility": 40.0 },   # Cycle 4 — Crisis
+	{ "approval": 30.0, "credibility": 30.0 },   # Cycle 1 — Tutorial, lenient
+	{ "approval": 45.0, "credibility": 30.0 },   # Cycle 2 — Financial
+	{ "approval": 50.0, "credibility": 50.0 },   # Cycle 3 — Debate
+	{ "approval": 65.0, "credibility": 55.0 },   # Cycle 4 — Crisis
 ]
 
 # Stories 

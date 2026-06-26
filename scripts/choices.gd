@@ -49,3 +49,4 @@ func _on_reset() -> void:
 		GameManager.active_dossier.set_headline(GameManager.get_current_mayor_dossier())
 		GameManager.active_dossier.set_headline_color(RESET_COLOR)
 		GameManager.current_spin_index = -1
+		

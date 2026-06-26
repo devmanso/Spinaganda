@@ -24,7 +24,7 @@ func set_headline_color(color: Color) -> void:
 	#headline.add_theme_color_override("font_color", color)
 	
 	# just change the modulate instead
-	headline.modulate = color
+	headline.modulate = color.inverted()
 	newspaper.modulate = color.lightened(.90)
 	logo.modulate = color.lightened(.90)
 	
