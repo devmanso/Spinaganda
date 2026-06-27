@@ -1,9 +1,9 @@
 [gd_scene load_steps=15 format=3 uid="uid://cd3o11ul71stl"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_cy5fa"]
-[ext_resource type="Texture2D" uid="uid://ukadrmyn8nix" path="res://art/desk.png" id="1_xosw6"]
 [ext_resource type="Script" path="res://scripts/credibility_meter.gd" id="2_l6io5"]
 [ext_resource type="PackedScene" uid="uid://b3jlr67rbijoi" path="res://scenes/game_state.tscn" id="2_vr47v"]
+[ext_resource type="Texture2D" uid="uid://bjxv621831a4o" path="res://art/Solid_white.png" id="3_1etn0"]
 [ext_resource type="Script" path="res://scripts/approval_rating.gd" id="3_vcpbx"]
 [ext_resource type="Script" path="res://scripts/new_dossier.gd" id="4_2loba"]
 [ext_resource type="PackedScene" uid="uid://b38dhno3pvqrv" path="res://scenes/dossier.tscn" id="5_ws0w5"]
@@ -23,10 +23,28 @@ bg_color = Color(1, 0.74902, 0, 1)
 script = ExtResource("1_cy5fa")
 game_state_scene = ExtResource("2_vr47v")
 
+[node name="BG" type="Sprite2D" parent="."]
+modulate = Color(0.152941, 0.215686, 0.301961, 1)
+position = Vector2(575, 323)
+scale = Vector2(5.77, 3.25)
+texture = ExtResource("3_1etn0")
+
+[node name="CurrentCycleBG" type="Sprite2D" parent="."]
+modulate = Color(0.909804, 0.929412, 0.94902, 1)
+position = Vector2(574, -40)
+texture = ExtResource("3_1etn0")
+
+[node name="SolidBlack" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(556, 646)
+scale = Vector2(6.68, 0.46)
+texture = ExtResource("3_1etn0")
+
 [node name="Desk" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(575.75, 320)
 scale = Vector2(1.33237, 1.33878)
-texture = ExtResource("1_xosw6")
+texture = ExtResource("3_1etn0")
 
 [node name="CredibilityMeter" type="Node2D" parent="."]
 position = Vector2(40, 552)
@@ -68,9 +86,11 @@ script = ExtResource("4_2loba")
 dossier_scene = ExtResource("5_ws0w5")
 
 [node name="NewDossierButton" type="Button" parent="NewDossier" groups=["juicy_button"]]
-offset_left = -64.0
-offset_right = 64.0
-offset_bottom = 48.0
+offset_left = -56.0
+offset_top = 24.0
+offset_right = 192.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 30
 text = "New Dossier"
 
 [node name="MainCamera" type="Camera2D" parent="."]
@@ -84,9 +104,11 @@ approval_node = NodePath("../ApprovalRating")
 credibility_node = NodePath("../CredibilityMeter")
 
 [node name="PublishButton" type="Button" parent="Publish" groups=["juicy_button"]]
-offset_left = -72.0
-offset_right = 64.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_top = 80.0
+offset_right = 184.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 30
 text = "Publish headline"
 
 [node name="CoffeeMug" type="Sprite2D" parent="."]
@@ -95,42 +117,72 @@ rotation = 3.66519
 texture = ExtResource("6_t3gwe")
 
 [node name="Choices" type="Node2D" parent="."]
-position = Vector2(1024, 512)
+position = Vector2(1016, 488)
 script = ExtResource("7_kgou8")
 
+[node name="AttackBG" type="Sprite2D" parent="Choices"]
+modulate = Color(1, 0.180392, 0.388235, 1)
+position = Vector2(-88, -65)
+scale = Vector2(0.72, 0.57)
+texture = ExtResource("3_1etn0")
+
+[node name="ResetBG" type="Sprite2D" parent="Choices"]
+modulate = Color(0.956863, 0.933333, 1, 1)
+position = Vector2(-22, -235)
+scale = Vector2(0.72, 0.57)
+texture = ExtResource("3_1etn0")
+
+[node name="YellowBG" type="Sprite2D" parent="Choices"]
+modulate = Color(0.976471, 0.929412, 0.411765, 1)
+position = Vector2(-88, 43.5)
+scale = Vector2(0.72, 0.525)
+texture = ExtResource("3_1etn0")
+
+[node name="GreenBG" type="Sprite2D" parent="Choices"]
+modulate = Color(0.435294, 0.811765, 0.592157, 1)
+position = Vector2(56, -65)
+scale = Vector2(0.72, 0.57)
+texture = ExtResource("3_1etn0")
+
+[node name="BlueBG" type="Sprite2D" parent="Choices"]
+modulate = Color(0, 0.678431, 0.709804, 1)
+position = Vector2(56, 44)
+scale = Vector2(0.72, 0.52)
+texture = ExtResource("3_1etn0")
+
 [node name="Attack" type="Button" parent="Choices" groups=["juicy_button"]]
-offset_left = -160.0
-offset_top = -96.0
-offset_right = -56.0
-offset_bottom = -56.0
+offset_left = -144.0
+offset_top = -80.0
+offset_right = -40.0
+offset_bottom = -40.0
 text = "Attack"
 
 [node name="Reframe" type="Button" parent="Choices" groups=["juicy_button"]]
 offset_left = 8.0
-offset_top = -96.0
+offset_top = -80.0
 offset_right = 112.0
-offset_bottom = -56.0
+offset_bottom = -40.0
 text = "Reframe"
 
 [node name="Deflect" type="Button" parent="Choices" groups=["juicy_button"]]
-offset_left = 16.0
-offset_top = 40.0
-offset_right = 120.0
-offset_bottom = 80.0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 56.0
 text = "Deflect"
 
 [node name="Minimize" type="Button" parent="Choices" groups=["juicy_button"]]
-offset_left = -160.0
-offset_top = 40.0
-offset_right = -56.0
-offset_bottom = 80.0
+offset_left = -144.0
+offset_top = 16.0
+offset_right = -40.0
+offset_bottom = 56.0
 text = "Minimize"
 
 [node name="Reset" type="Button" parent="Choices" groups=["juicy_button"]]
 offset_left = -72.0
-offset_top = -192.0
+offset_top = -256.0
 offset_right = 32.0
-offset_bottom = -152.0
+offset_bottom = -216.0
 text = "Reset
 "
 
@@ -143,6 +195,7 @@ position = Vector2(364, 16)
 script = ExtResource("10_t60b3")
 
 [node name="CycleCount" type="Label" parent="Info"]
+modulate = Color(0, 0, 0, 1)
 offset_right = 424.0
 offset_bottom = 32.0
 text = "Current Cycle: "

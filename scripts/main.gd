@@ -22,7 +22,7 @@ func _on_story_published(spin_index: int, approval_delta: float, credibility_del
 			var color := Color.GREEN if approval_delta > 0 else Color.RED
 			var prefix := "+" if approval_delta > 0 else ""
 			JuiceHelper.spawn_float_label(self, "%s%d Approval" % [prefix, int(approval_delta)], color, approval_node.global_position + Vector2(0, -20))
-
+	
 	# Floating credibility label
 	if credibility_delta != 0.0:
 		var cred_node := get_node_or_null("CredibilityMeter")
@@ -30,7 +30,10 @@ func _on_story_published(spin_index: int, approval_delta: float, credibility_del
 			var color := Color.CYAN if credibility_delta > 0 else Color.ORANGE
 			var prefix := "+" if credibility_delta > 0 else ""
 			JuiceHelper.spawn_float_label(self, "%s%d Credibility" % [prefix, int(credibility_delta)], color, cred_node.global_position + Vector2(0, -20))
-
+	
+	if approval_delta < 0.0 or credibility_delta < 0.0:
+		AudioManager.play_wrong()
+	
 	# Screen shake on credibility hit — harder for contradictions (-20) vs wrong choice (-10)
 	if credibility_delta < 0.0 and camera:
 		var strength := 6.0 if credibility_delta <= -20.0 else 3.0

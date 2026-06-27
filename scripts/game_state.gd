@@ -31,4 +31,5 @@ func _on_continue() -> void:
 	t.tween_callback(queue_free)
 
 func _on_restart() -> void:
+	GameManager.reset()
 	get_tree().reload_current_scene()

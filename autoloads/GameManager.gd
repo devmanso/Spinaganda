@@ -54,6 +54,14 @@ func _ready() -> void:
 
 # API
 
+func reset() -> void:
+	current_cycle_index = 0
+	current_story_index = 0
+	current_spin_index = -1
+	active_dossier = null
+	spin_history.clear()
+	game_active = true
+
 func get_current_story() -> Dictionary:
 	return cycles[current_cycle_index][current_story_index]
 

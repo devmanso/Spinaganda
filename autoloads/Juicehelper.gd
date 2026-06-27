@@ -12,6 +12,7 @@ func register_buttons_in_group(tree: SceneTree, group: String) -> void:
 			register_button(btn)
 
 func _on_button_down(btn: Button) -> void:
+	AudioManager.play_click()
 	var t := btn.create_tween()
 	t.tween_property(btn, "scale", Vector2(0.92, 0.92), 0.07).set_trans(Tween.TRANS_SINE)
 
@@ -79,6 +80,20 @@ func typewrite(label: Label, full_text: String, chars_per_sec: float = 55.0) -> 
 		t.tween_property(label, "visible_characters", i, interval)
 	# ensure it always finishes fully
 	t.tween_property(label, "visible_characters", total, 0.0)
+
+#func typewrite(label: Label, full_text: String, chars_per_sec: float = 55.0) -> void:
+	#label.text = ""
+	#label.visible_characters = 0
+	#label.text = full_text
+	#var total := full_text.length()
+	#var interval := 1.0 / chars_per_sec
+	#
+	#var t := label.create_tween()
+	#for i in range(1, total + 1):
+		#t.tween_property(label, "visible_characters", i, interval)
+		#t.tween_callback(AudioManager.play_typewriter_tick)
+		#t.tween_interval(0.05)
+	#t.tween_property(label, "visible_characters", total, 0.0)
 
 # Progress bar tween 
 
